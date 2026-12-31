@@ -1,0 +1,3 @@
+{
+  "install": "sed -i '/case \\$- in/,/esac/d' \"$HOME/.bashrc\" 2>/dev/null || true; if [ -s /opt/nvm/nvm.sh ]; then export NVM_DIR=/opt/nvm && . \"$NVM_DIR/nvm.sh\" && nvm install 24 && NODE_DIR=\"$(nvm_version_path \"$(nvm version 24)\")\" && ln -sfn \"$NODE_DIR\" /opt/nvm/current && nvm alias default 24 && export PATH=\"$NODE_DIR/bin:$PATH\" && { grep -qxF 'export PATH=\"/opt/nvm/current/bin:$PATH\"' \"$HOME/.bashrc\" 2>/dev/null || echo 'export PATH=\"/opt/nvm/current/bin:$PATH\"' >> \"$HOME/.bashrc\"; }; fi; corepack enable && corepack prepare pnpm@11.28.5 --activate && pnpm install --frozen-lockfile && pnpm run build:native-system"
+}
